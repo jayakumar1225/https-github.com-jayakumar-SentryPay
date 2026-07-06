@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Fraud Detection</a>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="card-title mb-3">Transaction Input</h1>
+                        <p class="card-text">Enter transaction features as comma-separated values in the same order shown below.</p>
+                        <p><strong>Example order:</strong> Time, V1, V2, ..., V28, Amount</p>
+                        <form action="/predict" method="post">
+                            <div class="mb-3">
+                                <label for="transaction_input" class="form-label">Transaction features</label>
+                                <textarea class="form-control" id="transaction_input" name="transaction_input" rows="6" placeholder="0, -1.3598, -0.0728, ..., 149.62"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </form>
+                        {% if error_message %}
+                        <div class="alert alert-danger mt-4" role="alert">
+                            {{ error_message }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
